@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doces Sabores MI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="modal-finalizar" class="modal">
+    <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModal()">&times;</span>
+        <h3>Finalizar Pedido</h3>
+        
+        <form id="form-pedido">
+            <label>Nome:</label>
+            <input type="text" id="nome" placeholder="Seu nome completo" required>
+
+            <label>Endereço de Entrega:</label>
+            <input type="text" id="endereco" placeholder="Rua, número, bairro" required>
+
+            <label>Método de Pagamento:</label>
+            <select id="pagamento">
+                <option value="Pix">Pix</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Dinheiro">Dinheiro</option>
+            </select>
+
+            <label>Cupom de Desconto:</label>
+            <input type="text" id="cupom-input" placeholder="Digite seu cupom" oninput="validarCupomAutomatico()">
+            <p id="cupom-mensagem"></p>
+
+            <div class="resumo-financeiro">
+                <p>Subtotal: R$ <span id="modal-subtotal">0,00</span></p>
+                <p style="color: green;">Desconto: - R$ <span id="modal-desconto">0,00</span></p>
+                <p><strong>Total a Pagar: R$ <span id="modal-total-final">0,00</span></strong></p>
+            </div>
+
+            <div class="botoes-confirmar">
+                <button type="button" class="confirmar" onclick="enviarPedido()">Confirmar Pedido ✅</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<header>
+     <img id="principal-logo" src="Captura de tela 2026-01-21 150717 111111199999999.png" alt="Logo">
+</header>
+
+<main>
+    <h2>NOSSOS PRODUTOS</h2>
+
+    <section class="produtos">
+        <div class="produto">
+            <div class="descricao-hover">Fatia de Red Velvet: Camadas aveludadas com creme suave e morangos frescos.</div>
+            <p>Fatia Red Velvet – <strong>R$ 30,00</strong></p>
+            <img src="red velvet.png">
+            <button onclick="adicionar('Fatia Red Velvet', 30)">Adicionar pedido</button>
+        </div>
+
+        <div class="produto">
+            <div class="descricao-hover">Torta Brownie: Base molhadinha com cobertura generosa de brigadeiro gourmet.</div>
+            <p>Torta Brownie – <strong>R$ 150,00</strong></p>
+            <img src="falta.png">
+            <button onclick="adicionar('Torta Brownie', 150)">Adicionar pedido</button>
+        </div>
+
+        <div class="produto">
+            <div class="descricao-hover">Mini Árvore: Brownie artesanal decorado com detalhes festivos.</div>
+            <p>Mini Árvore de Brownie – <strong>R$ 25,00</strong></p>
+            <img src="image.png">
+            <button onclick="adicionar('Mini Árvore de Brownie', 25)">Adicionar pedido</button>
+        </div>
+
+        <div class="produto">
+            <div class="descricao-hover">Tortelê: Massa crocante com creme de limão siciliano e merengue.</div>
+            <p>Tortelê de Limão – <strong>R$ 20,00</strong></p>
+            <img src="limao.png">
+            <button onclick="adicionar('Tortelê de Limão', 20)">Adicionar pedido</button>
+        </div>
+
+        <div class="produto">
+            <div class="descricao-hover">Taça Morango: Creme belga, morangos selecionados e chantilly caseiro.</div>
+            <p>Taça de Morango – <strong>R$ 50,00</strong></p>
+            <img src="morango.png">
+            <button onclick="adicionar('Taça de Morango', 50)">Adicionar pedido</button>
+        </div>
+
+        <div class="produto">
+            <div class="descricao-hover">Taça Bombom: Uvas sem sementes, brigadeiro branco e ganache meio amargo.</div>
+            <p>Taça Bombom de Uva – <strong>R$ 45,00</strong></p>
+            <img src="imagem bombom de uva.png">
+            <button onclick="adicionar('Taça Bombom de Uva', 45)">Adicionar pedido</button>
+        </div>
+    </section>
+
+    <div class="pedido-container">
+        <p>Seu pedido (<span id="contador">0</span> itens):</p>
+        <textarea readonly id="pedido" placeholder="Carrinho vazio..."></textarea>
+        <p class="total">Total: R$ <span id="total">0,00</span></p>
+        <div class="botoes-carrinho">
+            <button class="finalizar remover" onclick="removerPedido()">Remover último</button>
+            <button class="finalizar" onclick="finalizarPedido()">Finalizar pedido</button>
+        </div>
+    </div>
+</main>
+
+<script src="jscript.js"></script>
+</body>
+</html>
